@@ -5,6 +5,9 @@ import org.apache.lucene.analysis.synonym.SynonymGraphFilter;
 import org.elasticsearch.analysis.KhmerlangConfig;
 
 import java.io.IOException;
+import java.io.Reader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 public class KhmerlangAnalyzer extends StopwordAnalyzerBase {
     public final static String DEFAULT_STOPWORDS_FILE = "stopwords.txt";
@@ -18,7 +21,10 @@ public class KhmerlangAnalyzer extends StopwordAnalyzerBase {
 
         static {
             try {
-                DEFAULT_STOP_SET = loadStopwordSet(false, KhmerlangAnalyzer.class, DEFAULT_STOPWORDS_FILE, STOPWORDS_COMMENT);
+                Reader reader = new InputStreamReader(
+                    KhmerlangAnalyzer.class.getResourceAsStream(DEFAULT_STOPWORDS_FILE), 
+                    StandardCharsets.UTF_8);
+                DEFAULT_STOP_SET = loadStopwordSet(reader);
             } catch (IOException ex) {
                 // default set should always be present as it is part of the
                 // distribution (JAR)

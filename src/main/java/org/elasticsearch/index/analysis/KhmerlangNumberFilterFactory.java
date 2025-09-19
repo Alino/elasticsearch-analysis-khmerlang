@@ -12,7 +12,7 @@ public class KhmerlangNumberFilterFactory extends AbstractTokenFilterFactory {
 
     public KhmerlangNumberFilterFactory(IndexSettings indexSettings, Environment environment, String name,
             Settings settings) {
-        super(name, settings);
+        super(name);
         config = new KhmerlangConfig(settings);
     }
 

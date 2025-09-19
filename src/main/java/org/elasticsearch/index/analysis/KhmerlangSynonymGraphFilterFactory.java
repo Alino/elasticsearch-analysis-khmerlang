@@ -25,7 +25,7 @@ public class KhmerlangSynonymGraphFilterFactory extends AbstractTokenFilterFacto
 
     public KhmerlangSynonymGraphFilterFactory(IndexSettings indexSettings, Environment environment, String name,
             Settings settings) {
-        super(name, settings);
+        super(name);
         this.environment = environment;
         this.location = settings.get("synonyms_path", KhmerlangConfig.DEFAULT_SYNONYM_PATH);
         this.expand = settings.getAsBoolean("expand", true);

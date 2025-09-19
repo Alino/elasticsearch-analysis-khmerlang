@@ -10,7 +10,7 @@ public class KhmerlangTokenizerFactory extends AbstractTokenizerFactory  {
     private final KhmerlangConfig config;
 
     public KhmerlangTokenizerFactory(IndexSettings indexSettings, Environment env, String name, Settings settings) {
-        super(indexSettings, settings, name);
+        super(name);
         config = new KhmerlangConfig(settings);
     }
 

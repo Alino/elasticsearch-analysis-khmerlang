@@ -13,7 +13,7 @@ public class KhmerlangStopTokenFilterFactory extends AbstractTokenFilterFactory 
 
     public KhmerlangStopTokenFilterFactory(IndexSettings indexSettings, Environment env, String name,
             Settings settings) {
-        super(name, settings);
+        super(name);
         stopWords = Analysis.parseStopWords(env, settings, KhmerlangAnalyzer.getDefaultStopSet());
     }
 
